@@ -1,13 +1,44 @@
+import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import myPhoto from "../../assets/my-photo.png";
 import Headline from "../Elements/Headline";
 import Subheadline from "../Elements/Subheadline";
 import Content from "../Elements/Content";
 
+const CATEGORY_DATA = {
+  game: {
+    headline: "Hey there, I'm Upik",
+    subheadline: "Game Developer",
+    content:
+      "I craft engaging interactive worlds and gameplay experiences using Godot and GDScript. Let's bring fun ideas to life!",
+  },
+  web: {
+    headline: "Hey there, I'm Upik",
+    subheadline: "Frontend Web Developer",
+    content:
+      "I create beautiful and functional web experiences with modern technologies. Let's build something amazing together!",
+  },
+  network: {
+    headline: "Hey there, I'm Upik",
+    subheadline: "Network Engineer",
+    content:
+      "I design, configure, and troubleshoot reliable network infrastructures and security topologies. Let's build resilient connections!",
+  },
+};
+
 const Home = () => {
+  const { pathname } = useLocation();
+
+  // Extract the first path segment ("/game" -> "game", "/web/projects" -> "web")
+  const categoryKey = pathname.split("/")[1] || "web";
+  const currentData = CATEGORY_DATA[categoryKey] || CATEGORY_DATA.web;
+
   return (
-    <div className="container mx-auto px-4 py-8 h-screen">
-      <div className="grid grid-cols-1 md:grid-cols-2 ">
+    <section className="container mx-auto px-4 py-8 min-h-dvh flex items-center">
+      <div
+        key={categoryKey}
+        className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full items-center"
+      >
         <div className="flex flex-col justify-center">
           <div>
             <Headline
@@ -15,7 +46,7 @@ const Home = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, type: "spring" }}
             >
-              Hey there, I&apos;m Upik
+              {currentData.headline}
             </Headline>
           </div>
           <div>
@@ -24,7 +55,7 @@ const Home = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, type: "spring", delay: 0.2 }}
             >
-              Frontend Web Developer
+              {currentData.subheadline}
             </Subheadline>
           </div>
           <div>
@@ -33,21 +64,21 @@ const Home = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, type: "spring", delay: 0.4 }}
             >
-              I create beautiful and functional web experiences with modern
-              technologies. Let&apos;s build something amazing together!
+              {currentData.content}
             </Content>
           </div>
         </div>
+
         <motion.div
-          className="flex justify-center items-center md:mt-0"
+          className="flex justify-center items-center"
           initial={{ opacity: 0, x: 100 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, delay: 0.6 }}
         >
-          <img src={myPhoto} alt="Upik" className="h-auto" />
+          <img src={myPhoto} alt="Upik" className="h-auto max-w-full" />
         </motion.div>
       </div>
-    </div>
+    </section>
   );
 };
 

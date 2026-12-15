@@ -1,3 +1,16 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+/* @tailwind base; */
+/* @tailwind components; */
+/* @tailwind utilities; */
+
+
+@theme {
+  --color-primary: #987D9A;
+  --color-secondary: #FEFBD8;
+
+  --shadow-primary-sm: 4px 4px 0px 0px rgba(152, 125, 154, 0.4);
+  --shadow-primary-lg: 8px 8px 0px 0px rgba(152, 125, 154, 0.4);
+
+  --font-pixel: "Pixelify Sans", sans-serif;
+}
+
