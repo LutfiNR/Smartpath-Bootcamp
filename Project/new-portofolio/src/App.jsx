@@ -16,7 +16,7 @@ import Skills from "./components/Pages/Skills";
 import Project from "./components/Pages/Project";
 import ContactPage from "./components/Pages/ContactPage";
 
-const AppContent = () => {
+export const AppContent = () => {
   const location = useLocation();
 
   const showNavbar =
