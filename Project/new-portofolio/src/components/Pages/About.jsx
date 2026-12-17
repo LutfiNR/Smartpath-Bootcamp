@@ -1,7 +1,9 @@
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Headline from "../Elements/Headline";
 import Subheadline from "../Elements/Subheadline";
 import Content from "../Elements/Content";
+import { applySeo, routeSeo } from "../../utils/seo";
 
 const Highlight = ({ children }) => (
   <span className="bg-primary text-secondary px-1.5 py-0.5 font-semibold">
@@ -32,6 +34,11 @@ const CATEGORY_DATA = {
         always looking for opportunities to learn and grow as a game creator.
       </>
     ),
+    seo: routeSeo("game", "about", {
+      title: "About — Game — Lutfi Nur Rohman",
+      description:
+        "About Lutfi Nur Rohman as a Game Developer — building interactive gameplay systems, mechanics, and 2D/3D prototypes with Godot and GDScript.",
+    }),
   },
   web: {
     headline: "About Me",
@@ -56,6 +63,11 @@ const CATEGORY_DATA = {
         looking for opportunities to learn and grow in my field.
       </>
     ),
+    seo: routeSeo("web", "about", {
+      title: "About — Web — Lutfi Nur Rohman",
+      description:
+        "About Lutfi Nur Rohman as a Junior Web Developer — front-end and back-end development with HTML, CSS, and JavaScript.",
+    }),
   },
   network: {
     headline: "About Me",
@@ -79,6 +91,11 @@ const CATEGORY_DATA = {
         looking for opportunities to learn and grow in my field.
       </>
     ),
+    seo: routeSeo("network", "about", {
+      title: "About — Network — Lutfi Nur Rohman",
+      description:
+        "About Lutfi Nur Rohman as a Network Engineer — routing, switching, network security, and scalable infrastructure.",
+    }),
   },
 };
 
@@ -87,6 +104,10 @@ const About = () => {
 
   const categoryKey = pathname.split("/")[1] || "web";
   const currentData = CATEGORY_DATA[categoryKey] || CATEGORY_DATA.web;
+
+  useEffect(() => {
+    applySeo(currentData.seo);
+  }, [categoryKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <section className="container mx-auto p-4 min-h-dvh text-primary md:overflow-hidden md:py-12 flex flex-col justify-start">

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.upiknurrohman.my.id/sitemap.xml

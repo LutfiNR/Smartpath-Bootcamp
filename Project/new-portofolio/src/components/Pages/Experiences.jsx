@@ -1,7 +1,9 @@
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Content from "../Elements/Content";
 import Headline from "../Elements/Headline";
 import Subheadline from "../Elements/Subheadline";
+import { applySeo, routeSeo } from "../../utils/seo";
 
 const Highlight = ({ children }) => (
   <b className="bg-primary text-secondary px-1.5 py-0.5">{children}</b>
@@ -30,6 +32,11 @@ const CATEGORY_DATA = {
         ),
       },
     ],
+    seo: routeSeo("game", "experience", {
+      title: "Experience — Game — Lutfi Nur Rohman",
+      description:
+        "Experience of Lutfi Nur Rohman in game development — Godot Engine, GDScript, game jams, collaborative prototyping, and a thesis game project.",
+    }),
   },
   web: {
     headline: "Experiences",
@@ -75,6 +82,11 @@ const CATEGORY_DATA = {
         ),
       },
     ],
+    seo: routeSeo("web", "experience", {
+      title: "Experience — Web — Lutfi Nur Rohman",
+      description:
+        "Experience of Lutfi Nur Rohman in web development — teaching mentorship, social media content, school inventory systems, and ITNSA LKS competition.",
+    }),
   },
   network: {
     headline: "Experiences",
@@ -116,6 +128,11 @@ const CATEGORY_DATA = {
         ),
       },
     ],
+    seo: routeSeo("network", "experience", {
+      title: "Experience — Network — Lutfi Nur Rohman",
+      description:
+        "Experience of Lutfi Nur Rohman in networking — LAN configuration, routing, servers, infrastructure troubleshooting, and ITNSA LKS competition.",
+    }),
   },
 };
 
@@ -124,6 +141,10 @@ const Experiences = () => {
 
   const categoryKey = pathname.split("/")[1] || "game";
   const currentData = CATEGORY_DATA[categoryKey] || CATEGORY_DATA.game;
+
+  useEffect(() => {
+    applySeo(currentData.seo);
+  }, [categoryKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <section className="container mx-auto p-4 min-h-dvh text-primary md:overflow-hidden md:py-12 flex flex-col justify-start">

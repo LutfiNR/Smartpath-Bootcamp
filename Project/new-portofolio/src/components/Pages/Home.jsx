@@ -1,9 +1,11 @@
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import myPhoto from "../../assets/my-photo.png";
 import Headline from "../Elements/Headline";
 import Subheadline from "../Elements/Subheadline";
 import Content from "../Elements/Content";
+import { applySeo, routeSeo } from "../../utils/seo";
 
 const CATEGORY_DATA = {
   game: {
@@ -11,18 +13,33 @@ const CATEGORY_DATA = {
     subheadline: "Game Developer",
     content:
       "I craft engaging interactive worlds and gameplay experiences using Godot and GDScript. Let's bring fun ideas to life!",
+    seo: routeSeo("game", null, {
+      title: "Game — Lutfi Nur Rohman",
+      description:
+        "Game development by Lutfi Nur Rohman — engaging interactive worlds and gameplay experiences built with Godot and GDScript.",
+    }),
   },
   web: {
     headline: "Hey there, I'm Upik",
     subheadline: "Frontend Web Developer",
     content:
       "I create beautiful and functional web experiences with modern technologies. Let's build something amazing together!",
+    seo: routeSeo("web", null, {
+      title: "Web — Lutfi Nur Rohman",
+      description:
+        "Frontend web development by Lutfi Nur Rohman — beautiful, functional web experiences built with modern technologies.",
+    }),
   },
   network: {
     headline: "Hey there, I'm Upik",
     subheadline: "Network Engineer",
     content:
       "I design, configure, and troubleshoot reliable network infrastructures and security topologies. Let's build resilient connections!",
+    seo: routeSeo("network", null, {
+      title: "Network — Lutfi Nur Rohman",
+      description:
+        "Network engineering by Lutfi Nur Rohman — reliable network infrastructures and security topologies.",
+    }),
   },
 };
 
@@ -32,6 +49,11 @@ const Home = () => {
   // Extract the first path segment ("/game" -> "game", "/web/projects" -> "web")
   const categoryKey = pathname.split("/")[1] || "web";
   const currentData = CATEGORY_DATA[categoryKey] || CATEGORY_DATA.web;
+
+  // Apply per-category OG/meta whenever the route changes
+  useEffect(() => {
+    applySeo(currentData.seo);
+  }, [categoryKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <section className="container mx-auto px-4 py-8 min-h-dvh flex items-center">

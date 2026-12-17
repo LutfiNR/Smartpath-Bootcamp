@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import EducationsItem from "../Elements/EduactionsItem";
 import Headline from "../Elements/Headline";
+import { applySeo, routeSeo } from "../../utils/seo";
 
 const FORMAL_EDUCATIONS = [
   {
@@ -45,6 +47,11 @@ const CATEGORY_DATA = {
         institution: "Self-Paced & Project-Based",
       },
     ],
+    seo: routeSeo("game", "education", {
+      title: "Education — Game — Lutfi Nur Rohman",
+      description:
+        "Education and training of Lutfi Nur Rohman in game development — Godot Engine, GDScript, game design, and production.",
+    }),
   },
   web: {
     educations: FORMAL_EDUCATIONS,
@@ -107,6 +114,11 @@ const CATEGORY_DATA = {
         institution: "Smartpath",
       },
     ],
+    seo: routeSeo("web", "education", {
+      title: "Education — Web — Lutfi Nur Rohman",
+      description:
+        "Education and training of Lutfi Nur Rohman in web development — Android, React, Express, Node, TypeScript, and fullstack bootcamps.",
+    }),
   },
   network: {
     educations: FORMAL_EDUCATIONS,
@@ -132,6 +144,11 @@ const CATEGORY_DATA = {
       },
       // TODO: Add any additional MikroTik / Linux / Security trainings later
     ],
+    seo: routeSeo("network", "education", {
+      title: "Education — Network — Lutfi Nur Rohman",
+      description:
+        "Education and training of Lutfi Nur Rohman in networking — Cisco CCNA, routing, switching, VLAN, STP, NAT, ACL, and port security.",
+    }),
   },
 };
 
@@ -140,6 +157,10 @@ const Educations = () => {
 
   const categoryKey = pathname.split("/")[1] || "game";
   const currentData = CATEGORY_DATA[categoryKey] || CATEGORY_DATA.game;
+
+  useEffect(() => {
+    applySeo(currentData.seo);
+  }, [categoryKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <section

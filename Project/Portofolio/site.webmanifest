@@ -1,0 +1,26 @@
+{
+  "name": "Lutfi Nur Rohman — Portfolio",
+  "short_name": "Lutfi NR",
+  "description": "Welcome to my digital space. I'm passionate about technology, creativity, and building things.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/logo-upik.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-upik.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
